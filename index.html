@@ -371,7 +371,7 @@ footer{border-top:1px solid var(--rule);background:var(--nav-bg);color:var(--nav
     <p class="authors"><a href="https://www.dtaha.com/">Diaaeldin Taha</a> and <a href="https://junipiel.com/">Julian Pielmaier</a></p>
     <p class="hero-links"><span aria-disabled="true" id="paperLink">Paper on arXiv (soon)</span><span class="sep">·</span><a href="#c8" id="codeLink">Code</a><span class="sep">·</span><a href="#c5">Table of the 53 tilings</a></p>
   <section class="summary" aria-label="Summary">
-  <p>A tiling of the plane is uniform if its tiles are regular polygons and its symmetries act transitively on the vertices. With convex tiles that do not overlap and meet edge to edge, there are eleven. There are more if star polygons and apeirogons (straight polygons with infinitely many sides) are allowed and tiles may overlap. Grünbaum, Miller and Shephard listed 53 such tilings in 1981, without a proof that the list is complete. The paper proves that it is, under the conventions stated there: 25 tilings have only finite tiles, and 28 contain apeirogons. The sides of a tiling can have only a few directions, and an exhaustive search in exact arithmetic does the rest. If zigzags are allowed as well, there is no bound on the number of tiles at a vertex.</p>
+  <p>A tiling of the plane is uniform if its tiles are regular polygons and its symmetries act transitively on the vertices. There are eleven such tilings by convex polygons that meet edge to edge and do not overlap. If star polygons and apeirogons (straight polygons with infinitely many sides) are allowed and tiles may overlap, there are more. Grünbaum, Miller and Shephard listed 53 of them in 1981, but had no proof of completeness. We prove that their list is complete, under the conventions stated in the paper: 25 of the tilings have only finite tiles, and 28 contain apeirogons. The proof first shows that the sides have only a few possible directions. The remaining cases are searched exhaustively in exact arithmetic. If zigzags are also allowed, the number of tiles at a vertex is unbounded.</p>
   <p class="small muted">Each chapter below follows one section of the paper.</p>
 </section>
   </div>
@@ -397,7 +397,7 @@ footer{border-top:1px solid var(--rule);background:var(--nav-bg);color:var(--nav
         <div class="tl-item" role="listitem"><div class="yr">1954</div><div class="who">Coxeter, Longuet-Higgins, Miller</div><div class="what">38 tilings, conjectured complete</div></div>
         <div class="tl-item" role="listitem"><div class="yr">1981</div><div class="who">Grünbaum, Miller, Shephard</div><div class="what">25 with finite tiles, 26 and two strips with apeirogons, 33 entries with zigzags</div></div>
         <div class="tl-item" role="listitem"><div class="yr">2009</div><div class="who">Pellicer, Williams</div><div class="what">remark that no proof of completeness has appeared</div></div>
-        <div class="tl-item now" role="listitem"><div class="yr">2026</div><div class="who">This paper</div><div class="what">the first two lists, 53 tilings, are complete under the stated conventions; the zigzag list, as transcribed on Wikipedia, is not</div></div>
+        <div class="tl-item now" role="listitem"><div class="yr">2026</div><div class="who">This paper</div><div class="what">proof that the first two lists are complete: 53 tilings. With zigzags, the number of tiles at a vertex is unbounded</div></div>
       </div>
       </div>
 <div class="scene wide">
@@ -405,11 +405,11 @@ footer{border-top:1px solid var(--rule);background:var(--nav-bg);color:var(--nav
   <div class="side"><div class="stage"><canvas id="introCanvas" aria-label="The tiling 1.11"></canvas>
     <div class="panel"><div class="sample"><b id="introNo"></b><span class="sym" id="introSym"></span></div></div></div></div>
   <div class="more">
-      <p>The list of 1954 is part of a paper on uniform polyhedra. Its authors conjectured that their lists were complete, for polyhedra and for the plane. For polyhedra this was proved by Sopov in 1970 and by Skilling in 1975. For the plane it was wrong.</p>
-      <p>In 1981 Grünbaum, Miller and Shephard treated a tile as a closed or infinite path of sides, a <em>hollow</em> tile. They gave three lists: tilings with finite tiles, with straight apeirogons, and with zigzags. They said explicitly that they had no proof of completeness, even for finite tiles.</p></div>
+      <p>The list of 1954 is part of a paper on uniform polyhedra. Its authors conjectured that their lists were complete, for polyhedra and for the plane. For polyhedra this was proved by Sopov in 1970 and by Skilling in 1975. For the plane the conjecture is false.</p>
+      <p>In 1981 Grünbaum, Miller and Shephard treated a tile as a closed or infinite path of sides, a <em>hollow</em> tile. They gave three lists: tilings with finite tiles, with straight apeirogons, and with zigzags. They had no proof of completeness, even for finite tiles.</p></div>
 </div>
 <div class="full theorems"><div class="theorem"><div class="tl">Theorem 1.1</div><p>Up to similarity there are exactly 53 uniform tilings in the sense of Definition 2.1 whose tiles are regular polygons, star polygons and straight apeirogons. In 25 of them all tiles are finite, and 28 contain apeirogons. Of the latter, 26 have a rank-two translation group, and two, <span class="sym">4·4·∞</span> and <span class="sym">3·3·3·∞</span>, are confined to strips.</p></div>
-      <div class="theorem"><div class="tl">Theorem 1.2</div><p>The list with zigzags, as transcribed on Wikipedia, is incomplete. For every number <i>t</i> there is a uniform tiling with at least <i>t</i> zigzags, and no other tiles, at each vertex.</p></div></div>
+      <div class="theorem"><div class="tl">Theorem 1.2</div><p>For every number <i>t</i> there is a uniform tiling with at least <i>t</i> zigzags, and no other tiles, at each vertex.</p></div></div>
 </section>
 <section class="chapter" id="c2">
 <div class="scene">
@@ -481,9 +481,9 @@ footer{border-top:1px solid var(--rule);background:var(--nav-bg);color:var(--nav
     </div>
   </div></div>
   <div class="more">
-      <p>For a fixed grid there are only 2<i>M</i> unit steps for each side, so a computer can try them all. The search starts with the trivial group and a single corner {1, <i>ζ<sup>b</sup></i>}, and repeats:</p>
+      <p>For a fixed grid there are only 2<i>M</i> unit steps for each side, so there are only finitely many choices. The search starts with the trivial group and a single corner {1, <i>ζ<sup>b</sup></i>}, and repeats:</p>
       <ol class="steps">
-        <li>Add corners until <i>F</i> is closed under <i>G</i>. Give up if a side now lies in more than two corners, or if some of the corners form a circuit and there are others.</li>
+        <li>Add corners until <i>F</i> is closed under <i>G</i>. Discard the pair if a side now lies in more than two corners, or if some of the corners form a circuit and there are others.</li>
         <li>If some side cannot yet be reached from 0, try all 2<i>M</i> unit steps to it. Leave out groups that are not discrete, or whose linear parts contain a number of rotations other than 1, 2, 3, 4 or 6.</li>
         <li>Otherwise, if a side lies in only one corner, try every new corner containing it.</li>
         <li>Otherwise the corners form a circuit, and (<i>G</i>, <i>F</i>) is a uniform tiling. Record it.</li>
@@ -503,7 +503,7 @@ footer{border-top:1px solid var(--rule);background:var(--nav-bg);color:var(--nav
 </section>
 <section class="chapter" id="c5">
 <div class="keep scene browse follow">
-  <div class="lead-in"><div class="chapter-head"><span class="no">5</span><h2>The 53 tilings</h2><span class="ref">Section 5 and Table 2 of the paper</span></div><p class="lead">The pictures are computed from the pairs (<i>G</i>, <i>F</i>) found by the search. Each finite tile has the colour of its type, and tiles are transparent where they overlap. Apeirogons are red lines. The numbering is that of Wikipedia, as in the paper. Drag to move and pinch to zoom, or click the picture and scroll. Clicking a vertex moves the marked tiles there by a symmetry of the tiling.</p></div>
+  <div class="lead-in"><div class="chapter-head"><span class="no">5</span><h2>The 53 tilings</h2><span class="ref">Section 5 and Table 2 of the paper</span></div><p class="lead">The pictures are computed from the pairs (<i>G</i>, <i>F</i>) found by the search. Each finite tile has the colour of its type, and tiles are transparent where they overlap. Apeirogons are red lines. The numbering is that of the paper. Drag to move and pinch to zoom, or click the picture and scroll. Clicking a vertex moves the marked tiles there by a symmetry of the tiling.</p></div>
   <div class="side"><div class="stage" id="viewer">
     <div class="pin">
       <div class="vhead"><h3 id="vNo">1.1</h3><div class="symline sym" id="vSym"></div><div class="kicker" id="vKind">Finite tiles</div></div>
@@ -553,11 +553,11 @@ footer{border-top:1px solid var(--rule);background:var(--nav-bg);color:var(--nav
     <canvas id="knightCanvas" class="still" aria-label="The knight's-move tiling"></canvas>
     <div class="panel">
       <div><span class="seg"><button class="btn" type="button" data-kn="one" aria-pressed="true">Zigzags at one vertex</button><button class="btn" type="button" data-kn="all" aria-pressed="false">All zigzags</button></span></div>
-      <div class="figcap">The knight's-move tiling has eight zigzags at every vertex, with corner angles of about 36.9° and 53.1° in turn. The third list, as transcribed, does not contain it.</div>
+      <div class="figcap">The knight's-move tiling has eight zigzags at every vertex, with corner angles of about 36.9° and 53.1° in turn.</div>
     </div>
   </div></div>
   <div class="more">
-      <p>No list of finitely many tilings and families with a fixed number of tiles at a vertex can be complete. Take unit vectors <i>w</i><sub>1</sub>, …, <i>w<sub>s</sub></i>, no two parallel, that generate a discrete group, add their negatives, and put a zigzag through every lattice point between each pair of neighbouring directions. This is a uniform tiling with 2<i>s</i> zigzags at each vertex and no other tiles.</p>
+      <p>By Theorem 1.2, no list of finitely many tilings and families, each with a fixed number of tiles at a vertex, is complete. To construct such tilings, take unit vectors <i>w</i><sub>1</sub>, …, <i>w<sub>s</sub></i>, no two parallel, that generate a discrete group, add their negatives, and put a zigzag through every lattice point between each pair of neighbouring directions. This is a uniform tiling with 2<i>s</i> zigzags at each vertex and no other tiles.</p>
       <p>The integer vectors of length √5 are the eight knight's moves, and they give the tiling in the figure: the vertices are the centres of the squares of an infinite chessboard, and the sides are all knight's moves. For a product <i>N</i> of <i>k</i> distinct primes of the form 4<i>m</i> + 1 there are 4·2<sup><i>k</i></sup> integer vectors of length √<i>N</i>, so the number of zigzags at a vertex is unbounded.</p></div>
 </div>
 <div class="scene">
@@ -568,13 +568,12 @@ footer{border-top:1px solid var(--rule);background:var(--nav-bg);color:var(--nav
     <div class="figcap"><span class="seg" id="manyBtns"></span><p id="manyCap" style="margin:12px 0 0"></p></div>
   </div></div>
   <div class="more">
-      <p>Every entry of the third list has at most seven tiles at a vertex, so all tilings with eight or more are missing from it.</p>
+      
       <h3>The search with zigzags</h3>
-      <p>The search of Section 4 also runs with zigzag corners. For <i>M</i> = 24, that is, with all angles between sides multiples of 15°, it finds 199 tilings with zigzags besides the 53. For 83 of them the vertex symbol is absent from the transcription.</p>
+      <p>The search of Section 4 also runs with zigzag corners. For <i>M</i> = 24, that is, with all angles between sides multiples of 15°, it finds 199 tilings with zigzags besides the 53.</p>
       <div class="scroll-x"><table class="data" aria-label="Tilings with zigzags on the 15 degree grid">
         <thead><tr><th>tiles at a vertex</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>all</th></tr></thead>
-        <tbody><tr><td>tilings</td><td>47</td><td>49</td><td>27</td><td>35</td><td>10</td><td>31</td><td>199</td></tr>
-        <tr><td>symbol absent</td><td>0</td><td>15</td><td>17</td><td>12</td><td>8</td><td>31</td><td>83</td></tr></tbody>
+        <tbody><tr><td>tilings</td><td>47</td><td>49</td><td>27</td><td>35</td><td>10</td><td>31</td><td>199</td></tr></tbody>
       </table></div></div>
 </div>
 <div class="scene wide flip">
@@ -590,8 +589,7 @@ footer{border-top:1px solid var(--rule);background:var(--nav-bg);color:var(--nav
     </div>
   </div></div>
   <div class="more">
-      <p>The vertices are the lattice <span class="sym">L = ℤ + ℤe<sup>iα</sup></span> and its shift by <i>c</i> = <i>i</i>, or by <i>c</i> = e<sup>iπ/3</sup> for triangles. A strip of squares or triangles joins each row to the next, straight apeirogons run along e<sup>iα</sup>, and zigzags fill the rest. At the excluded angles <i>c</i> lies in <i>L</i> and the construction fails.</p>
-      <p>The transcription has the square symbol only for <i>α</i> = 60° and 120°, and the triangle symbol not at all.</p></div>
+      <p>The vertices are the lattice <span class="sym">L = ℤ + ℤe<sup>iα</sup></span> and its shift by <i>c</i> = <i>i</i>, or by <i>c</i> = e<sup>iπ/3</sup> for triangles. A strip of squares or triangles joins each row to the next, straight apeirogons run along e<sup>iα</sup>, and zigzags fill the rest. The excluded angles are those at which <i>c</i> lies in <i>L</i>.</p></div>
 </div>
 </section>
 <section class="chapter" id="c7">
@@ -603,8 +601,8 @@ footer{border-top:1px solid var(--rule);background:var(--nav-bg);color:var(--nav
   </div></div>
   <div class="more">
       <div class="theorem"><div class="tl">Proposition 7.1</div><p>For every <i>k</i> there are, up to similarity, only finitely many tilings by regular polygons, star polygons and straight apeirogons with properties (a) to (d), infinitely many vertices, and <i>k</i> classes of vertices.</p></div>
-      <p>For <i>k</i> = 1 the number is 53. For edge-to-edge tilings by convex regular polygons there are 20 with <i>k</i> = 2. For hollow tiles and <i>k</i> = 2 the paper knows of no list. By the proposition it is finite, and a search like the one in Section 4 could find it.</p>
-      <p>Sets with only finitely many vertices are a separate case that the proof does not cover. An example is a regular hexagon together with the six triangles between its sides and its centre, with seven vertices in two classes.</p></div>
+      <p>For <i>k</i> = 1 the number is 53. For edge-to-edge tilings by convex regular polygons there are 20 with <i>k</i> = 2. For hollow tiles and <i>k</i> = 2 the list is finite by the proposition, and the method of Section 4 applies.</p>
+      <p>Finite sets of tiles can also have properties (a) to (d). An example is a regular hexagon together with the six triangles between its sides and its centre: it has seven vertices in two classes.</p></div>
 </div>
 </section>
 <section class="chapter" id="c8">
@@ -633,7 +631,6 @@ M = 24: 23680 pairs, 53 uniform tilings, 28 of them with apeirogons</pre>
     <li>S. P. Sopov, <i>A proof of the completeness on the list of elementary homogeneous polyhedra</i> (Russian), Ukrain. Geometr. Sb. 8 (1970), 139–156.</li>
     <li>U. Leopold, <i>Barrel pseudotilings</i>, Symmetry 4 (2012), 545–565. <a href="https://doi.org/10.3390/sym4030545">doi</a></li>
     <li>J. Myers, <i>2-uniform tilings with regular polygons and regular star polygons</i>, 2009. <a href="https://www.polyomino.org.uk/publications/2009/star-polygon-tiling-2-uniform.pdf">pdf</a></li>
-    <li>Wikipedia, <i>Uniform tiling</i>, whose numbering 1.1 to 2.26 is used here. <a href="https://en.wikipedia.org/wiki/Uniform_tiling">link</a></li>
   </ul></div>
 </section>
 </main>
