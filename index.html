@@ -808,7 +808,7 @@ function drawScene(ctx, sc, view, o = {}) {
   ctx.fillStyle = TH.bg; ctx.fillRect(0, 0, w, h);
   worldTransform(ctx, view);
   const fa = fillAlpha(D, o.fillScale);
-  ctx.globalCompositeOperation = TH.dark ? 'lighter' : 'multiply';
+  ctx.globalCompositeOperation = TH.dark ? 'lighter' : 'source-over';
   for (const p of sc.polys) if (!isStar(p)) { ctx.globalAlpha = fa; ctx.fillStyle = pal[p.type] || TH.ink3; ctx.fill(p.path); }
   ctx.globalCompositeOperation = 'source-over';
   for (const p of sc.polys) if (isStar(p)) { ctx.globalAlpha = starAlpha(D); ctx.fillStyle = pal[p.type]; ctx.fill(p.path); }
@@ -1082,7 +1082,7 @@ function paintHero(ctx, s, shift, show, dpr, box) {
     const away = Math.hypot(Math.max(box.l - x, 0, x - box.r), Math.max(box.t - y, 0, y - box.b)) - r;
     const a = show * ease(away / 50); if (a <= 0) continue;
     const star = isStar(p);
-    ctx.globalCompositeOperation = star ? 'source-over' : TH.dark ? 'lighter' : 'multiply'; ctx.globalAlpha = (star ? starAlpha(D) : fa) * a; ctx.fillStyle = TH.pal[p.type]; ctx.fill(p.path);
+    ctx.globalCompositeOperation = star ? 'source-over' : TH.dark ? 'lighter' : 'source-over'; ctx.globalAlpha = (star ? starAlpha(D) : fa) * a; ctx.fillStyle = TH.pal[p.type]; ctx.fill(p.path);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 0.5 * a; ctx.stroke(p.path);
   }
   if (s.sc.lines.length) {
@@ -1537,7 +1537,7 @@ function drawFamily() {
   const nmax = Math.ceil(R / Math.max(0.2, Math.abs(ey))) + 2, mmax = Math.ceil(R + nmax * Math.abs(ex)) + 2;
   for (let n = -nmax; n <= nmax; n++) for (let m = -mmax; m <= mmax; m++) { const x = m + n * ex, y = n * ey; if (Math.hypot(x - view.cx, y - view.cy) < R) pts.push([x, y]); }
   worldTransform(ctx, view);
-  ctx.globalCompositeOperation = TH.dark ? 'lighter' : 'multiply'; ctx.globalAlpha = famKind === '4' ? (TH.dark ? 0.34 : 0.45) : (TH.dark ? 0.3 : 0.4);
+  ctx.globalCompositeOperation = TH.dark ? 'lighter' : 'source-over'; ctx.globalAlpha = famKind === '4' ? (TH.dark ? 0.34 : 0.45) : (TH.dark ? 0.3 : 0.4);
   for (const [x, y] of pts) {
     if (famKind === '4') { ctx.fillStyle = TH.pal['4']; ctx.fillRect(x, y, 1, 1); }
     else { ctx.fillStyle = TH.pal['3']; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 1, y); ctx.lineTo(x + c[0], y + c[1]); ctx.closePath(); ctx.fill();
